@@ -175,9 +175,9 @@ summary{gap:13px}.switch button{font-size:12px;padding:7px 9px}
 .budgetGrid h3,.caseInfo h3{font-size:clamp(27px,2.6vw,38px)}
 .muted{font-size:14px;line-height:1.45}
 #amount{display:block;font:bold clamp(38px,6.65vw,98px)/1.2 Arial;letter-spacing:-.075em;white-space:nowrap;margin:18px 0}
-#price{appearance:none;display:block;width:100%;margin:12px 0;height:32px;cursor:pointer;background:linear-gradient(to right,#080808 var(--pos),#ddd var(--pos)) center/100% 4px no-repeat}
-#price::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:#090909;border:4px solid white;box-shadow:0 1px 5px #0003}
-#price::-moz-range-thumb{background:black;border:4px solid white;width:18px;height:18px;border-radius:50%}
+:is(#price,#projectPrice){appearance:none;display:block;width:100%;margin:12px 0;height:32px;cursor:pointer;background:linear-gradient(to right,#080808 var(--pos),#ddd var(--pos)) center/100% 4px no-repeat}
+:is(#price,#projectPrice)::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:#090909;border:4px solid white;box-shadow:0 1px 5px #0003}
+:is(#price,#projectPrice)::-moz-range-thumb{background:black;border:4px solid white;width:18px;height:18px;border-radius:50%}
 #variants{margin:12px 0 25px}
 #variants>div{padding:12px 0;font-size:16px}
 #variants>div+div{border-top:1px solid #ddd}
@@ -300,6 +300,13 @@ article>a:first-child:hover .mock{scale:1.025}
 #amount{font-size:11vw}
 }
 @media(max-width:380px){.top .wordmark{display:none}}
+#request{max-height:92dvh}
+#request #chosen{margin:0;font-size:21px;font-weight:600;letter-spacing:-.04em}
+#request #projectPrice{margin:3px 0 0}
+#request .includePrice{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:14px}
+#withBudget{accent-color:#315aff;width:16px;height:16px;margin:0}
+.contactHint{font-size:15px;line-height:1.45;color:#343641}
+#request textarea{height:clamp(82px,13vh,135px)}
 </style>
 <main><header><strong>S<span>D</span></strong>ВЕБ-ДИЗАЙН</header><div class="folder"></div><div class="folder front">SD</div><h1>Silence<em>Design</em></h1><footer><progress max="1"></progress><button>Пропустить</button></footer></main>
 <div class="site" inert id="home">
@@ -367,8 +374,11 @@ article>a:first-child:hover .mock{scale:1.025}
 <div class="legal"><span>© SilenceDesign · Голубецкий Семён Романович · Самозанятый (НПД)</span><a href="#policy">Политика обработки данных</a><a href="#consent">Согласие на обработку данных</a></div>
 <dialog id="request" aria-label="Обсудить проект"><div class="line"><h3>Ваш проект</h3><button data-dismiss aria-label="Закрыть">✕</button></div>
 <form><label>Что вам нужно?<select id="type"><option>Сайт-визитка</option><option>Лендинг</option><option>Корпоративный сайт</option><option>Интернет-магазин</option><option>Веб-сервис</option><option>Telegram-боты и Mini Apps</option><option>UI/UX-дизайн</option><option>Поддержка и доработка</option><option>Флагманский проект</option><option>Пока не определился</option></select></label>
-<label><input id="withBudget" type="checkbox"> Указать бюджет <b id="chosen"></b></label><label>О проекте<textarea maxlength="650" id="brief" rows="5" placeholder="Например, хочу сайт для кофейни с меню и предзаказом. Есть логотип и фотографии."></textarea></label>
-<div class="row"><a id="tg" class="cta" target="_blank" rel="noopener" href="https://t.me/frey001">В Telegram</a><a id="mail" class="pill" href="mailto:uniconshop77@gmail.com">На почту</a></div>
+<div class="priceField"><div class="line"><label for="projectPrice">Бюджет проекта</label><output id="chosen" for="projectPrice"></output></div>
+<input type="range" id="projectPrice" min="5000" max="250000" step="5000" value="45000">
+<div class="line muted"><span>5 000 ₽</span><span>250 000 ₽</span></div>
+<label class="includePrice"><input id="withBudget" type="checkbox"> Указать бюджет в сообщении</label></div><label>О проекте<textarea maxlength="650" id="brief" rows="5" placeholder="Например, хочу сайт для кофейни с меню и предзаказом. Есть логотип и фотографии."></textarea></label>
+<div class="contactHint">Лучше напишите в Telegram — там я отвечаю быстрее. Ответ по почте может задержаться.</div><div class="row"><a id="tg" class="cta" target="_blank" rel="noopener" href="https://t.me/frey001">В Telegram</a><a id="mail" class="pill" href="mailto:uniconshop77@gmail.com">На почту</a></div>
 <div class="note">При переходе текст передаётся выбранному сервису для создания черновика. Отправьте его самостоятельно. Не указывайте конфиденциальную информацию.</div></form>
 </dialog>
 <dialog id="policy"><div class="line"><h3>Политика обработки данных</h3><button data-dismiss aria-label="Закрыть">✕</button></div>
@@ -572,6 +582,11 @@ function budgetUpdate(){
  $('#amount').textContent=amount
  slider.setAttribute('aria-valuetext',amount)
  slider.style.setProperty('--pos',100*(v-slider.min)/(slider.max-slider.min)+'%')
+ const local=$('#projectPrice')
+ local.value=slider.value
+ local.setAttribute('aria-valuetext',amount)
+ local.style.setProperty('--pos',100*(v-slider.min)/(slider.max-slider.min)+'%')
+ $('#chosen').textContent=amount
  const premium=v===Number(slider.max)
  $('#budgetTitle').textContent=premium?'Флагманский проект':'Варианты проектов'
  $('#quote').textContent=premium?'Обсудить флагманский проект':'Обсудить этот бюджет'
@@ -583,8 +598,18 @@ function budgetUpdate(){
 }
 $('#price').oninput=budgetUpdate
 budgetUpdate()
+let autoType=false
+$('#type').onchange=()=>{autoType=false}
+$('#projectPrice').oninput=()=>{
+ $('#price').value=$('#projectPrice').value
+ $('#withBudget').checked=true
+ budgetUpdate()
+ if(autoType)$('#type').value=$('#price').value===$('#price').max?'Флагманский проект':'Пока не определился'
+ draft()
+}
 function requestProject(include){
- if(include)$('#type').value=$('#price').value===$('#price').max?'Флагманский проект':'Пока не определился'
+ autoType=include||autoType
+ if(autoType)$('#type').value=$('#price').value===$('#price').max?'Флагманский проект':'Пока не определился'
  $('#withBudget').checked=include
  $('#chosen').textContent=$('#amount').textContent
  draft()
