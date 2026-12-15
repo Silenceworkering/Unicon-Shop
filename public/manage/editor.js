@@ -5,7 +5,21 @@ let key='',sha=''
 const msg=t=>q('#message').textContent=t
 async function api(path,body){
  const res=await fetch(path,{method:body?'PUT':'GET',headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json','Content-Type':'application/json'},cache:'no-store',redirect:'error',body:body?JSON.stringify(body):undefined})
- if(!res.ok)throw Error(res.status===409?'Кто-то изменил настройки. Войдите заново.':'GitHub отклонил запрос. Проверьте срок действия и права токена. Код '+res.status)
+ if(!res.ok){
+ const info=await res.json().catch(()=>({}))
+ const detail=String(info.message||'')
+ const step=body?'Сохранение настроек':path.endsWith('/user')?'Проверка аккаунта':'Чтение настроек'
+ let why='Запрос отклонён. Проверьте доступ к Silenceworkering/Unicon-Shop.'
+ if(res.status===401)why='GitHub не принял токен. Проверьте срок действия и правильность копирования.'
+ else if(res.status===409)why='Настройки уже изменились. Скопируйте свои правки и войдите заново.'
+ else if(res.status===429||res.headers.get('x-ratelimit-remaining')==='0'||/rate limit|abuse detection/i.test(detail))why='Превышен лимит GitHub. Повторите позже.'
+ else if(/branch protection|protected branch|repository rule|pull request/i.test(detail))why='Правила ветки требуют публикации через pull request.'
+ else if(res.status===404)why='Не виден файл public/settings.json. Проверьте выбор репозитория Unicon-Shop и ветки silencedesign.'
+ else if(res.status===403&&body)why='Запись запрещена. Проверьте владельца Silenceworkering, выбор Unicon-Shop и Contents → Read and write. Можно сохранить через GitHub ниже.'
+ else if(res.status===403&&path.endsWith('/user'))why='GitHub отклонил проверку аккаунта до обращения к репозиторию. Доступен редактор без токена.'
+ else if(res.status===403)why='Не удалось прочитать настройки. Проверьте доступ к Unicon-Shop и разрешение Contents.'
+ throw Error(step+' ('+res.status+'). '+why)
+ }
  return res.json()
 }
 const labels=['Визитка / нижняя граница','Сайт компании','Магазин','Калькулятор','Онлайн-запись','Приём оплаты','Интеграция с CRM','Анимация','Флагман / верхняя граница']
@@ -22,7 +36,7 @@ function work(w){
 }
 function display(s){
  q('#access').hidden=true;q('#editor').hidden=false
- q('#account').textContent=key?'GitHub · Silenceworkering / silencedesign':'Режим просмотра. Изменения не публикуются.'
+ q('#account').textContent=key?'GitHub · Silenceworkering / silencedesign':'Без токена. Сохранить изменения можно через GitHub внизу страницы.'
  q('#availability').value=s.status
  q('#pricing').replaceChildren()
  labels.forEach((text,i)=>{
@@ -80,3 +94,14 @@ q('#publish').onclick=async()=>{
  }catch(e){msg(e.message)}finally{q('#publish').disabled=!key}
 }
 window.addEventListener('pagehide',()=>{key='';q('#publish').disabled=true})
+
+q('#test').textContent='Редактор без токена'
+const manual=document.createElement('section')
+manual.innerHTML='<h2>Сохранение через GitHub</h2><p>Токен не нужен. Скопируйте настройки, откройте файл на GitHub и замените его содержимое. Проверьте отличия и нажмите Commit changes в ветке silencedesign. Для публикации нужны права записи.</p><div class="bar"><button id="copyConfig">Скопировать настройки</button><a href="https://github.com/Silenceworkering/Unicon-Shop/edit/silencedesign/public/settings.json" rel="noopener noreferrer" target="_blank">Открыть файл на GitHub</a></div><textarea hidden readonly aria-label="Настройки для копирования" rows="8"></textarea>'
+q('#editor').append(manual)
+q('#copyConfig').onclick=async()=>{
+ const area=manual.querySelector('textarea')
+ try{area.value=JSON.stringify(read(),null,2)}catch(e){msg(e.message);return}
+ try{await navigator.clipboard.writeText(area.value);area.hidden=true;msg('Настройки скопированы. Откройте файл на GitHub.')}
+ catch{area.hidden=false;area.select();msg('Скопируйте выделенный текст вручную.')}
+}
