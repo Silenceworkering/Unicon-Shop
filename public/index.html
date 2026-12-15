@@ -528,10 +528,10 @@ function goToBlock(target){
  cancelAnimationFrame(scrollFrame)
  const from=window.scrollY
  const end=Math.max(0,Math.min(document.querySelector(".legal").getBoundingClientRect().bottom+from-window.innerHeight,from+target.getBoundingClientRect().top-98))
- const ms=Math.min(940,420+Math.abs(end-from)*.19)
+ const ms=reduced.matches?360:Math.min(820,400+Math.abs(end-from)*.15)
  const begin=performance.now()
  function step(now){
-  const u=reduced.matches?1:clamp((now-begin)/ms)
+  const u=clamp((now-begin)/ms)
   window.scrollTo(0,mix(from,end,smooth(u)))
   if(u<1)scrollFrame=requestAnimationFrame(step);else site.style.minHeight=''
  }
