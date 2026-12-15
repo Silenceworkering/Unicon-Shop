@@ -250,7 +250,7 @@ article>a:first-child:hover .mock{scale:1.025}
 #withBudget{accent-color:#315aff;width:16px;height:16px;margin:0}
 .contactHint{font-size:15px;line-height:1.45;color:#343641}
 #request textarea{height:clamp(82px,13vh,135px)}
-</style>
+.hero .orbitArt{width:min(90%,320px);margin:auto}.orbitArt img{display:block;width:100%;height:auto}@media(max-width:760px){.hero .orbitArt{width:min(60vw,220px);margin:16px auto 0}}</style>
 <main><header><strong>S<span>D</span></strong>ВЕБ-ДИЗАЙН</header><div class="folder"></div><div class="folder front">SD</div><h1>Silence<em>Design</em></h1><footer><progress max="1"></progress><button>Пропустить</button></footer></main>
 <div class="site" inert id="home">
 <div class="top"><a href="#home" class="logo"><svg class="symbol" viewBox="0 0 82 56" fill="none" aria-hidden="true"><path d="M43 7H22C7 7 3 27 19 27H30C45 27 40 49 25 49H4" stroke="currentColor" stroke-width="11"/><path d="M49 7H57C85 7 81 49 51 49H39L49 7Z" stroke="#4168ff" stroke-width="11"/></svg><span class="wordmark">SilenceDesign</span></a><nav id="nav"><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#process">Как работаю</a><a href="#budget">Бюджет</a><a href="#about">Обо мне</a></nav><button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">☰</button><a class="cta" href="#contact">Обсудить проект</a></div>
@@ -259,7 +259,7 @@ article>a:first-child:hover .mock{scale:1.025}
 <h2>Дизайн и разработка <i>сайтов</i></h2>
 <p>Создаю сайты, интернет-магазины и приложения для Telegram. Сам веду проект от первого эскиза до запуска.</p>
 <div class="row"><a class="cta" href="#contact">Обсудить проект</a><a href="#works">Смотреть работы</a></div>
-</div><div class="robot"><img alt="Робот SilenceDesign с ноутбуком показывает макет сайта" src="robot.webp"></div></section>
+</div><div class="orbitArt"><img alt="Пиксельная чёрная дыра с белым кольцом" src="orbit.png" width="1254" height="1254" fetchpriority="high"></div></section>
 <section class="section" id="works">
 <h2 class="heading">Работы</h2>
 <div class="grid"><article><a href="/kontur/" target="_blank" rel="noopener" aria-label="Открыть сайт Контур в новой вкладке"><div class="stage" style="--back:#e6e2d9"><div class="mock" inert><iframe src="/kontur/" tabindex="-1" title="Превью Контур" loading="lazy" scrolling="no"></iframe></div></div></a>
@@ -536,7 +536,7 @@ if(location.hash)route(location.hash,true)
 if(typeof window.addEventListener==='function'){
  for(const event of ['wheel','touchstart','keydown','pointerdown'])window.addEventListener(event,stopScroll,{passive:true})
 }
-const motionNodes=document.querySelectorAll('.hero>div>*,.robot,.section h2,.lead,.caption,article>a,article p,.cap>*,.service>*,.budgetGrid>div>*,.columns>div,#formats summary,ol li>*,.bio p,.sig,.invite h2,.invite p,.action,.bottom,.legal,.casePage>*,.caseInfo>div')
+const motionNodes=document.querySelectorAll('.hero>div:not(.orbitArt)>*,.orbitArt,.section h2,.lead,.caption,article>a,article p,.cap>*,.service>*,.budgetGrid>div>*,.columns>div,#formats summary,ol li>*,.bio p,.sig,.invite h2,.invite p,.action,.bottom,.legal,.casePage>*,.caseInfo>div')
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(items=>{
   for(const item of items){
