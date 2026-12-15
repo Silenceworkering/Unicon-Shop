@@ -317,6 +317,17 @@ body.leaving .site{transform:scale(.3) rotate(-5deg);opacity:0;transition:opacit
 #game #score{white-space:pre-wrap}
 .dark .top .cta:hover,.dark .site .up:hover{color:white}
 @media(max-width:370px){.site .top{gap:4px;padding-inline:9px}.top .logo .symbol{width:24px}.site .top #mode{width:29px;height:29px}}
+
+/* Blend the two complete themes without moving the page. */
+html.themeBlend::view-transition-old(root){animation:none;mix-blend-mode:normal;opacity:1}
+html.themeBlend::view-transition-new(root){animation:themeFade 520ms ease-in-out both;mix-blend-mode:normal}
+@keyframes themeFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ html.themeBlend::view-transition-new(root){animation-duration:340ms}
+}
+html.themeColors :is(body,.site,main,dialog,.section,.cap,.service,.columns>div,details,.bottom,.legal,#variants>div,.top,p,span,i,em,a,button,select,textarea,.invite,.orbitArt,#addons label){
+ transition:color .45s ease-in-out,background-color .45s ease-in-out,border-color .45s ease-in-out,filter .45s ease-in-out!important
+}
 </style>
 <div id="warp" aria-hidden="true"><img src="/orbit.png" alt=""></div><main><header><strong>S<span>D</span></strong>ВЕБ-ДИЗАЙН</header><div class="folder"></div><div class="folder front">SD</div><h1>Silence<em>Design</em></h1><footer><progress max="1"></progress><button>Пропустить</button></footer></main>
 <div class="site" inert id="home">
@@ -678,9 +689,24 @@ function themeUI(){
  $('#mode').setAttribute('aria-label',dark?'Светлая тема':'Тёмная тема')
 }
 themeUI()
+let themeTimer,themeBusy=false
 $('#mode').onclick=()=>{
+ if(themeBusy)return
  const flip=()=>{root.classList.toggle('dark');themeUI();try{localStorage.setItem('sdTheme',root.classList.contains('dark')?'dark':'light')}catch{}}
- if(document.startViewTransition&&!reduced.matches)document.startViewTransition(flip);else flip()
+ if(document.startViewTransition){
+  themeBusy=true
+  root.classList.add('themeBlend')
+  const done=()=>{themeBusy=false;root.classList.remove('themeBlend')}
+  try{
+   document.startViewTransition(flip).finished.then(done,done)
+   return
+  }catch{done()}
+ }
+ clearTimeout(themeTimer)
+ root.classList.add('themeColors')
+ void root.offsetWidth
+ flip()
+ themeTimer=setTimeout(()=>root.classList.remove('themeColors'),550)
 }
 const sections=[...document.querySelectorAll('#nav a')].map(a=>[a,$(a.hash)]).filter(x=>x[1]).sort((a,b)=>a[1].offsetTop-b[1].offsetTop)
 function read(){
