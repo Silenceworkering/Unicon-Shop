@@ -1,0 +1,635 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>SilenceDesign — веб-дизайн и разработка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#18191f;font:14px Arial,sans-serif;overflow:hidden}main{position:fixed;inset:0;overflow:hidden}header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;z-index:20}header{top:4%;font:12px monospace}strong{font:bold 27px Arial;letter-spacing:-3px}strong span{color:#315aff}em{color:#315aff}footer{bottom:4%}button{background:white;border:1px solid #dddfe5;padding:11px 18px;border-radius:30px;font:inherit;cursor:pointer}button:hover{background:#17191f;color:white}progress{appearance:none;height:3px;width:24vw;border:0}progress::-webkit-progress-bar{background:#dce1ea}progress::-webkit-progress-value{background:#315aff}
+.window,.folder,h1,.pointer{position:absolute;left:50%;top:50%;will-change:transform}.window{width:var(--w);font-size:calc(var(--w) / 12);background:white;border-radius:.54em;overflow:hidden;box-shadow:0 12px 32px #1a30521c,0 2px 6px #15284512;outline:1px solid #172e5114}.bar{height:2.55em;background:#fafafa;position:relative;text-align:center;font:500 .47em/2.55 Arial;color:#565962;border-bottom:1px solid #0001}.bar:before{content:'';position:absolute;left:.85em;top:.92em;width:.74em;height:.74em;border-radius:100%;background:#ff6058;box-shadow:1.13em 0 #ffbc33,2.26em 0 #28c841}.art{height:5.25em;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;letter-spacing:-.05em;font-weight:bold}.art small{font:normal .5em Arial;letter-spacing:0;margin-top:.55em}.art svg{width:100%;height:100%;position:absolute;inset:0}.art b{position:relative}.pointer{width:clamp(20px,2.3vw,36px);filter:drop-shadow(0 2px 2px #0003);z-index:8;transform-origin:0 0}.folder{width:clamp(65px,13vw,200px);aspect-ratio:1.3;background:linear-gradient(#6fbbff,#1862ed);border-radius:8% 10% 10% 10%;box-shadow:0 14px 25px #1948a638}.folder:before{content:'';position:absolute;bottom:95%;height:15%;width:46%;background:#6fbbff;border-radius:10px 12px 0 0;transform:skew(30deg);left:2%}.front{background:linear-gradient(170deg,#96dcff,#438dff 85%);box-shadow:inset 0 2px #c5eeff,0 -2px 5px #00389040;z-index:7;display:grid;place-items:center;color:#135ac9a1;font-size:clamp(29px,4vw,65px);font-weight:bold;letter-spacing:-.12em;transform-origin:center bottom}.front:before{display:none}h1{margin:0;white-space:nowrap;font:bold min(13.4vw,25vh)/1 Arial;letter-spacing:-.089em;padding-right:.09em}em{font:italic normal 1.07em Georgia,serif;letter-spacing:-.085em}
+
+body{background:#fff;overflow:auto;color:#111}
+body:not(.ready){overflow:hidden}
+main{z-index:10;background:#fff;transition:opacity .35s,visibility .35s}
+.ready main{opacity:0;visibility:hidden;pointer-events:none}
+.site{max-width:1540px;margin:auto;padding:0 5vw;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+.top,.bottom{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.top{border-bottom:1px solid #dededb}
+.logo{font:bold 26px Arial;letter-spacing:-2px}
+.logo i{font:italic 28px Georgia,serif;color:#315aff;letter-spacing:-2px}
+.top button{background:transparent;border-color:#d6d6d3;font-size:13px}
+.top button:hover{background:#18191f}
+.about{display:grid;grid-template-columns:61% 39%;align-items:center;padding:clamp(38px,6vh,90px) 0}
+.copy{position:relative;z-index:1}
+.copy h2{font-size:clamp(34px,4.05vw,68px);letter-spacing:-.061em;line-height:1.06;margin:.5em 0 .56em}
+.copy p{font-size:clamp(16px,1.51vw,24px);letter-spacing:-.018em;line-height:1.48;color:#353535;margin:.7em 0 0;max-width:36em}
+.copy b{font-size:clamp(14px,1.25vw,19px)}
+.robot{width:109%;margin-left:-3%;aspect-ratio:1.05;overflow:hidden;mix-blend-mode:multiply}
+.robot img{display:block;width:100%;margin-top:-19%}
+.bottom{border-top:1px solid #dededb;color:#60605f;font-size:13px}
+@media(max-width:760px){.site{padding:0 6vw}.about{display:block;padding:36px 0 22px}.copy h2{font-size:clamp(29px,7.8vw,48px)}.robot{width:min(95%,370px);margin:22px auto 0}.top button{padding:9px 12px}.logo,.logo i{font-size:23px}.bottom{font-size:12px}}
+@media(prefers-reduced-motion:reduce){main{transition:none}}
+html{scroll-behavior:auto;scroll-padding-top:18px}
+.site{display:block;max-width:1580px}
+a{color:inherit;text-decoration:none}
+a,button,summary{transition:color .2s,background .2s,transform .25s;cursor:pointer}
+a:hover,summary:hover{color:#315aff}
+nav,.row,.links{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+nav{font-size:15px}
+.cta,.pill{display:inline-flex;justify-content:center;align-items:center;border-radius:38px;padding:17px 24px;font-size:16px;background:#17181b;color:white;gap:20px}
+.cta:hover,.pill:hover{background:#315aff;color:white;transform:translateY(-2px)}
+.top .cta{font-size:14px;padding:13px 19px}
+.hero{padding:clamp(64px,7vw,117px) 0;display:grid;grid-template-columns:61% 39%;align-items:center}
+.hero h2,.heading{font:bold clamp(48px,6.45vw,108px)/.99 Arial;letter-spacing:-.075em;margin:28px 0}
+.hero h2 i,.heading i{font:italic 1.06em Georgia,serif;color:#315aff;letter-spacing:-.07em}
+.hero p,.lead{font-size:clamp(18px,1.56vw,25px);line-height:1.42;letter-spacing:-.028em;max-width:29em;color:#48494d;margin:0 0 32px}
+.tag{display:inline-flex;gap:10px;align-items:center;font-size:15px}
+.tag:before{content:'';width:9px;height:9px;border-radius:50%;background:#315aff}
+.row a:not(.cta){font-size:16px;border-bottom:1px solid #bbb;padding:6px 0}
+.section{border-top:1px solid #d5d6d8;padding:65px 0 84px}
+.heading{font-size:clamp(42px,5vw,82px);margin:0 0 24px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.line .lead{margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:42px 22px;margin-top:35px}
+article{min-width:0}
+.stage{display:grid;place-items:center;aspect-ratio:1.45;border-radius:22px;overflow:hidden;background:var(--back);container-type:inline-size}
+.mock{width:88%;aspect-ratio:1.64;box-shadow:0 12px 30px #12132325;border-radius:2cqw;overflow:hidden;container-type:inline-size;transition:width .38s;position:relative}
+.phone .mock{width:30%;aspect-ratio:.49;border-radius:4cqw;border:3px solid #202023}
+.artwork{height:100%;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font:500 3cqw Arial}
+.artwork .brand{position:absolute;top:7%;left:6%;font-size:3.3cqw;letter-spacing:-.055em;font-weight:700;z-index:1}
+.artwork .word{position:absolute;top:38%;left:6%;font:bold 10cqw/.95 Arial;letter-spacing:-.075em;z-index:1}
+.artwork .sub{position:absolute;left:6%;bottom:9%;font:2.6cqw Arial}
+.vinyl{--back:#e9dfd5;--paper:#fa602f;--ink:#191618}
+.disc{position:absolute;right:-6%;width:58%;aspect-ratio:1;top:4%;border-radius:100%;background:radial-gradient(circle,#111 1%,#f8eaca 1.3% 21%,transparent 21.3%),repeating-radial-gradient(circle,#0000 0 .36cqw,#0005 .41cqw .57cqw),repeating-conic-gradient(#101010,#494747 26deg,#101010 58deg,#161616 90deg);box-shadow:-1cqw 2cqw 3cqw #4b231c55}
+.tide{--back:#d1dfdb;--paper:#a2cac4;--ink:#143e37}
+.tide .word{font:italic 17cqw Georgia;top:16%}
+.tide svg{width:100%;height:100%;position:absolute;inset:0}
+.tide .sub{color:#fff}
+.focus{--back:#dedced;--paper:#242232;--ink:#f4f3fc}
+.ring{position:absolute;width:49%;aspect-ratio:1;right:4%;top:10%;border-radius:100%;background:repeating-conic-gradient(#b29bff 0 1.7deg,transparent 1.7deg 4deg);display:grid;place-items:center}
+.ring:after{content:var(--time,'25:00');border-radius:50%;background:#242232;width:78%;height:78%;display:grid;place-items:center;font-size:9cqw;letter-spacing:-.05em}
+.phone .word{top:17%;font-size:16cqw}
+.phone .brand,.phone .sub{font-size:6cqw}
+.phone .disc,.phone .ring{width:90%;top:39%;right:5%}
+.phone .tide .word{font-size:26cqw}
+.switch{display:flex;gap:3px;padding:3px;background:#e8e8e6;border-radius:30px}
+.switch button{border:0;padding:8px 13px;background:transparent;color:#48494c}
+.switch [aria-pressed=true]{background:white;box-shadow:0 1px 5px #0001;color:#121212}
+.caption{margin:18px 0 10px}
+h3{margin:0;font-size:clamp(23px,2.1vw,36px);letter-spacing:-.05em}
+article p,li p,details p,.note{font-size:17px;line-height:1.5;color:#53545a;margin:10px 0 16px}
+.open{border:0;background:transparent;border-radius:0;color:#315aff;font-size:16px;padding:4px 0}
+.open:hover{background:transparent;color:#18191f}
+.split{display:grid;grid-template-columns:36% 1fr;gap:5%}
+details{border-bottom:1px solid #d5d6d8;padding:22px 0}
+summary{list-style:none;display:flex;align-items:center;gap:18px;font-size:clamp(22px,2vw,34px);letter-spacing:-.04em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';margin-left:auto}
+details[open] summary:after{content:'−'}
+summary span,li span{font:14px monospace;color:#315aff}
+ol{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:0;list-style:none;margin:44px 0 0}
+li h3{margin-top:22px}
+form{display:grid;gap:14px}
+textarea,select{width:100%;font:16px Arial;color:#15161a;background:white;border:1px solid #d4d4d4;padding:16px;border-radius:14px;resize:vertical;margin-top:8px}
+label{font-size:15px}
+.links{margin-top:26px;font-size:18px;gap:12px 24px}
+.links a{border-bottom:1px solid #bbb}
+.pill{background:#e5e8f6;color:#2140b9}
+.bottom{gap:16px;flex-wrap:wrap}
+dialog{background:#fafaf9;padding:24px;border:0;border-radius:24px;width:min(620px,93vw);max-height:90svh;color:#15161a}
+dialog::backdrop{background:#11141c88;backdrop-filter:blur(6px)}
+dialog .stage{margin:16px 0;aspect-ratio:1.75}
+dialog .mock{width:82%}
+dialog button{font-size:15px}
+dialog output{display:block;font-size:19px;line-height:1.45;margin:18px 0}
+dialog .row{gap:8px}
+@media(max-width:980px){nav{display:none}ol{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:18px}.hero h2{font-size:6.7vw}}
+@media(max-width:760px){.hero,.grid{display:block}.hero{padding:46px 0 14px}.hero h2{font-size:clamp(39px,10.4vw,70px);margin:21px 0}.hero p{margin-bottom:20px}.row{gap:15px}.top .cta,.cta,.pill,.row a:not(.cta){font-size:14px;padding:13px 15px}.top .cta{font-size:12px;padding:11px 12px}.row a:not(.cta){padding:6px 0}.hero .robot{width:min(89%,350px)}.section{padding:40px 0}.grid article+article{margin-top:38px}ol{grid-template-columns:1fr;gap:12px;margin:20px 0}li h3{margin-top:10px}.caption{margin-top:12px}.switch button{padding:7px 10px;font-size:12px}.links{font-size:16px}.heading{font-size:39px}.tag{font-size:14px}dialog{padding:16px}.logo,.logo i{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;overflow-anchor:none}*{transition:none!important}}
+#menu{display:none}
+@media(max-width:980px){.top{flex-wrap:wrap;gap:8px}.top .cta{margin-left:auto}.top #menu{display:block;order:2;padding:8px 11px}.top nav{order:3;flex-basis:100%;padding:14px 0;gap:16px}.top nav.visible{display:flex}}
+@media(max-width:380px){.top .logo,.top .logo i{font-size:18px}.top .cta{padding:10px 8px}}
+
+.stage{grid-template-columns:100%}.artwork{position:absolute;inset:0}.mock{flex:none}.artwork.tide .word{top:12%}.phone .artwork.tide .word{top:18%}.stage .artwork{border-radius:inherit}.hero .robot{max-width:103%}.site{overflow:clip}
+html{scroll-behavior:auto;overflow-anchor:none}
+body,main,dialog{background:#fff}
+.site{max-width:1390px;padding-inline:6vw}
+.top,.bottom{padding-block:17px}
+.logo,.logo i{font-size:23px}
+nav,.row,.links{gap:18px;font-size:14px}
+.hero{padding-block:clamp(44px,5.3vw,86px)}
+.hero h2{font-size:clamp(40px,5.6vw,84px);margin:0 0 22px}
+.hero .robot{width:95%;margin:0 0 0 auto}
+.hero p,.lead{font-size:clamp(16px,1.35vw,20px);margin-bottom:24px}
+.section{padding:48px 0 62px}
+.heading{font-size:clamp(34px,4.2vw,64px);margin-bottom:20px}
+h3{font-size:clamp(21px,1.85vw,29px)}
+article p,li p,details p,.note,.links{font-size:15px}
+summary{font-size:clamp(20px,1.8vw,28px)}
+summary span,li span{font:500 clamp(20px,1.65vw,26px)/1.1 Arial;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+details{padding-block:18px}
+select,textarea{padding:13px;border-radius:9px}
+.site .cta,.site .pill,.site .row>a,.site .open,.site button:not(.switch button),main button{
+ display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+ font:500 14px/1.2 Arial;background:white;color:#17181b;border:1px solid #28292e;
+ border-radius:10px;padding:12px 18px;box-shadow:none;transition:background .18s,color .18s,border-color .18s}
+.site .top .cta,.site .open,.site #again,main button{font-size:13px;padding:10px 15px}
+.site #menu{display:none}
+.switch{border:1px solid #aaaeb7;background:white;border-radius:10px;padding:2px}
+.switch button{border-radius:7px;font-size:13px;padding:7px 11px}
+.switch [aria-pressed=true]{background:#edf1ff;color:#2446c8;box-shadow:none}
+@media(hover:hover){
+.site :is(.cta,.pill,.row>a,.open,button:not(.switch button)):hover,main button:hover{background:#191a1d;color:white;transform:none}
+.switch button:hover{background:#f0f1f5;color:#161719}
+}
+.site button:disabled{opacity:.42}
+@media(max-width:980px){.site .top #menu{display:flex;padding:9px 11px}.hero h2{font-size:5.9vw}}
+@media(max-width:760px){
+.site{padding-inline:5%}.hero{padding:38px 0 10px}.hero h2{font-size:clamp(36px,9vw,54px)}
+.hero .robot{margin:18px auto 0;width:min(78%,300px)}
+.logo,.logo i{font-size:20px}.section{padding:34px 0 40px}
+.site .top .cta{font-size:12px;padding:10px}
+.row{gap:10px}.site .row>a{font-size:13px;padding:12px}
+summary{gap:13px}.switch button{font-size:12px;padding:7px 9px}
+}
+@media(max-width:375px){.top .logo,.top .logo i{font-size:17px}.site .top .cta{font-size:11px;padding:9px 7px}.site .row>a{padding:10px 8px}}
+@media(prefers-reduced-motion:no-preference){
+.rise{opacity:0;translate:0 19px;transition:opacity .46s ease-out,translate .52s cubic-bezier(.2,.72,.2,1);transition-delay:var(--lag,0ms)}
+.rise.shown,.rise:focus-within{opacity:1;translate:0 0}
+}
+.site{overflow:visible;padding-top:100px}
+.site .top{position:fixed;z-index:8;top:15px;left:50%;transform:translateX(-50%);width:min(94%,1060px);background:#090909;color:white;border:0;border-radius:38px;padding:10px 13px 10px 26px;box-shadow:0 6px 24px #0002}
+.top .logo i{color:#a7b9ff}
+.top a:hover{color:#b4c3ff}
+.site .cta,.site .pill,.site .row>a,.site .open,.site button:not(.switch button),main button,.site .up{background:#080808;color:white;border-color:#080808;border-radius:28px}
+.site .top .cta,.site .top #menu{border-color:#686868;background:#191919;color:white}
+.site .top .cta:hover,.site .up:hover,.site .invite button:hover{background:#315aff}
+.site .up{padding:15px 32px;font-size:16px;font-weight:bold}
+.cap,.service,.budgetGrid,.columns,.bio,.invite,.caseInfo,.gallery{display:grid;align-items:center;gap:4%}
+.cap{grid-template-columns:1fr auto;padding-bottom:24px;border-bottom:1px solid #ddd;font-size:15px}
+.cap h2{margin:0;font-size:16px}
+.cap span,.muted,.service span{color:#686868}
+.cap a,.legal a{text-decoration:underline;text-underline-offset:4px}
+.service{grid-template-columns:6% 49% 45%;gap:0;padding:30px 0;border-bottom:1px solid #ddd}
+.service h3{font-size:clamp(28px,3vw,44px);line-height:1.04;letter-spacing:-.055em;padding-right:10%}
+.service span{font-size:20px}
+.service p,.bio p,.caseInfo p,.caseInfo li,.invite p{font-size:clamp(16px,1.3vw,19px);color:#363636;line-height:1.5;margin:0}
+#services{padding-bottom:0}
+#budget{border-top:0}
+.budgetGrid{grid-template-columns:45% 45%;gap:10%;align-items:start;padding:52px 0}
+.budgetGrid h3,.caseInfo h3{font-size:clamp(27px,2.6vw,38px)}
+.muted{font-size:14px;line-height:1.45}
+#amount{display:block;font:bold clamp(38px,6.65vw,98px)/1.2 Arial;letter-spacing:-.075em;white-space:nowrap;margin:18px 0}
+#price{appearance:none;display:block;width:100%;margin:12px 0;height:32px;cursor:pointer;background:linear-gradient(to right,#080808 var(--pos),#ddd var(--pos)) center/100% 4px no-repeat}
+#price::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:#090909;border:4px solid white;box-shadow:0 1px 5px #0003}
+#price::-moz-range-thumb{background:black;border:4px solid white;width:18px;height:18px;border-radius:50%}
+#variants{margin:12px 0 25px}
+#variants>div{padding:12px 0;font-size:16px}
+#variants>div+div{border-top:1px solid #ddd}
+#variants p{margin:5px 0 0;color:#444;line-height:1.4}
+#formats{border-top:1px solid #ddd}
+#formats summary{font-weight:bold}
+.columns{grid-template-columns:repeat(3,1fr);align-items:stretch;margin:28px 0 12px}
+.columns>div{border-top:1px solid #ddd;padding-top:20px;display:flex;flex-direction:column}
+.columns b{margin-top:auto}
+.bio,.invite{grid-template-columns:58% 38%}
+.bio h2{font-size:clamp(36px,4vw,60px);margin:24px 0}
+.bio p+p{margin-top:14px}
+.sig{font:bold min(17vw,265px) Arial;letter-spacing:-.18em;text-align:center;padding-right:.18em}
+.sig i{font:italic 1.04em Georgia;color:#315aff}
+.invite{padding:6%;border-radius:30px;background:linear-gradient(112deg,#eef1ff,#f7f8ff 55%,#dfe5ff);margin:20px 0 44px}
+.invite h2{font-size:clamp(42px,5.6vw,84px);line-height:.98;letter-spacing:-.075em;margin:0 0 20px}
+.action{text-align:center}
+.invite .links{justify-content:center;gap:12px}
+.site .invite #discuss{padding:19px 30px;font-size:17px}
+.legal{display:flex;gap:14px 24px;flex-wrap:wrap;border-top:1px solid #ddd;padding:24px 0 36px;color:#57575b;font-size:13px;line-height:1.6}
+.legal span{margin-right:auto}
+dialog p{font-size:16px;line-height:1.5}
+dialog h3{font-size:22px}
+dialog form{margin-top:20px}
+dialog .line{flex-wrap:nowrap}
+dialog .note{font-size:13px}
+.casePage{padding:35px 0 60px}
+.casePage h2{font-size:clamp(54px,8vw,120px)}
+.caseInfo{grid-template-columns:46% 50%;align-items:start;border-top:1px solid #ddd;margin:36px 0;padding-top:36px}
+.caseInfo p{margin:14px 0 24px}
+.caseInfo ul{padding-left:20px}
+.caseInfo li{margin-bottom:10px}
+.gallery{grid-template-columns:65% 33%;gap:2%;margin:35px 0}
+.gallery .stage{aspect-ratio:auto;height:clamp(250px,38vw,540px)}
+.gallery .phone .mock{width:53%}
+.casePage .line{font-size:18px;font-weight:bold}
+article>a:first-child{display:block}
+article>a:first-child:hover{color:inherit}
+article>a:first-child:hover .mock{scale:1.025}
+.mock{transition:width .38s,scale .35s}
+[hidden]{display:none!important}
+@media(min-width:981px){#nav{gap:20px}}
+@media(max-width:980px){.site .top{padding:10px 14px 10px 20px;border-radius:30px}#nav.visible{padding:16px 6px}}
+@media(max-width:760px){
+.site{padding-top:79px}.site .top{top:9px;padding:8px 10px 8px 15px}
+.cap{font-size:13px;grid-template-columns:auto 1fr}.cap>:last-child{text-align:right}
+.service{grid-template-columns:43px 1fr;row-gap:12px;padding:24px 0}.service p{grid-column:2}.service h3{padding:0;font-size:26px}.service span{font-size:18px}
+.budgetGrid,.columns,.bio,.invite,.caseInfo,.gallery{grid-template-columns:1fr;gap:28px}
+.budgetGrid{padding:32px 0}#amount{font-size:12vw}.sig{display:none}.invite{padding:32px 22px}.action{text-align:left}.invite .links{justify-content:flex-start}.gallery .stage{height:60vw}.gallery .phone{height:98vw}.gallery .phone .mock{width:46%}
+.casePage{padding:24px 0}.legal{display:grid}.caseInfo{margin:24px 0}
+}
+.budgetGrid h3 label{font:inherit;letter-spacing:inherit;line-height:inherit}
+.budgetGrid h3{margin:0;line-height:1.12;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.045em}
+#amount{font-size:clamp(38px,5vw,71px);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.columns b{font-size:clamp(19px,1.56vw,24px);letter-spacing:-.035em}
+.columns p,.note,li p,article p{font-size:16px}
+.logo,.top .logo,.bottom .logo{display:flex;align-items:center;font:bold 20px Arial;letter-spacing:-1.3px;gap:7px}
+.symbol{width:36px;height:auto;display:block}
+.sig .symbol{margin:auto;width:80%}
+.sig{padding:0}
+.top .symbol{color:#fff}
+.logo .wordmark{white-space:nowrap}
+.top .logo:hover{color:white}
+.stage .mock{border-radius:1.6cqw}
+.stage.phone .mock{border-radius:4cqw}
+.artwork .brand{top:0;left:0;padding:3.5% 5%;width:100%;display:flex;align-items:center;justify-content:space-between;font-size:3.2cqw;letter-spacing:-.04em;border-bottom:1px solid #ffffff40}
+.artwork .brand:after{font:500 1.8cqw Arial;letter-spacing:0;white-space:pre}
+.vinyl .brand{border-color:#14141455}
+.vinyl .brand:after{content:'Винил       Артисты       Доставка           Корзина'}
+.vinyl .word{top:35%;font-size:12cqw}
+.vinyl .word:before,.focus .word:before{display:block;content:'ECHO RECORDS    /    LP 01';font:1.75cqw monospace;letter-spacing:.06em;margin-bottom:1.4cqw}
+.vinyl .disc{width:44%;right:4%;top:23%}
+.vinyl .sub,.focus .sub,.tide .sub{padding:2% 4%;background:#151516;color:#fff;border-radius:20cqw;font-size:2cqw;bottom:12%}
+.tide .artwork{background:linear-gradient(90deg,#08191980,transparent),url(cabin.webp) 60% center/cover;color:#fff}
+.tide .brand:after{content:'Дома       Отдых       Маршрут         Связаться'}
+.stage .artwork.tide .word{font:normal 13cqw Georgia;top:31%;letter-spacing:-.07em}
+.tide .sub{background:#fffcf4;color:#263727}
+.focus .brand:after{content:'Таймер          Задачи          Статистика'}
+.focus .ring{width:42%;top:24%;right:7%;background:repeating-conic-gradient(#b29bff 0 1.7deg,transparent 1.7deg 4deg)}
+.focus .word:before{content:'СЕССИЯ    01 / 04'}
+.focus .word{top:35%}
+.focus .sub{background:#c9b8ff;color:#241e37}
+.phone .artwork .brand{font-size:6cqw;padding:10% 7%}
+.phone .artwork .brand:after{content:'☰';font-size:6cqw}
+.phone .artwork .word{top:17%;font-size:17cqw}
+.phone .word:before{font-size:3cqw}
+.phone .artwork .sub{bottom:6%;font-size:5cqw;left:8%;padding:5% 9%}
+.phone .disc,.phone .ring{width:84%;right:8%;top:37%}
+.phone .ring:after{font-size:18cqw}
+.phone .artwork.tide{background-position:72% center}
+.phone .artwork.tide .word{font-size:24cqw}
+.live{border-radius:24px;overflow:hidden;margin:34px 0;background:#f6f6f8}
+.live .stage{aspect-ratio:2.18;grid-template-columns:100%;background:transparent}
+.live .mock{width:100%;border-radius:0;aspect-ratio:2.18;box-shadow:none}
+.live .artwork .word{top:34%;font-size:9cqw}
+.live .brand{font-size:2.4cqw;padding:2.3% 5%}
+.live .disc,.live .ring{width:33%;top:22%;right:9%}
+.live .ring:after{font-size:6cqw}
+.live .sub{font-size:1.7cqw;padding:1.3% 3%;bottom:10%}
+.live .brand:after{content:' '}.live .artwork .sub{background:none;color:inherit;padding:0}
+.panel{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;flex-wrap:wrap}
+.panel>div{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.panel label{font-weight:bold;font-size:16px}
+.panel output{font-size:20px;letter-spacing:-.03em;font-weight:600}
+.panel .row{margin:0!important;align-self:end}
+.panel select{font-size:16px}
+#case-echo .live{background:#fff1e9}
+#case-bereg .live{background:#edf1eb}
+#case-tempo .live{background:#efebff}
+.appear{opacity:0;translate:0 26px;transition:opacity .55s ease,translate .65s cubic-bezier(.16,.76,.18,1)}
+.appear.seen,.appear:focus-within{opacity:1;translate:0 0}
+@media(max-width:760px){
+.top .wordmark{font-size:16px}.logo .symbol{width:27px}
+.live .stage,.live .mock{aspect-ratio:1.45}
+.live .brand{font-size:4cqw;padding:4% 5%}
+.live .artwork .word{font-size:12cqw}
+.live .artwork .sub{font-size:3cqw}
+.live .disc,.live .ring{top:31%;width:43%;right:4%}
+.panel,.panel>div{padding:16px;gap:14px}.panel>div{padding:0;width:100%}.panel label{width:100%}
+#amount{font-size:11vw}
+}
+@media(max-width:380px){.top .wordmark{display:none}}
+</style>
+<main><header><strong>S<span>D</span></strong>ВЕБ-ДИЗАЙН</header><div class="folder"></div><div class="folder front">SD</div><h1>Silence<em>Design</em></h1><footer><progress max="1"></progress><button>Пропустить</button></footer></main>
+<div class="site" inert id="home">
+<div class="top"><a href="#home" class="logo"><svg class="symbol" viewBox="0 0 82 56" fill="none" aria-hidden="true"><path d="M43 7H22C7 7 3 27 19 27H30C45 27 40 49 25 49H4" stroke="currentColor" stroke-width="11"/><path d="M49 7H57C85 7 81 49 51 49H39L49 7Z" stroke="#4168ff" stroke-width="11"/></svg><span class="wordmark">SilenceDesign</span></a><nav id="nav"><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#process">Как работаю</a><a href="#budget">Бюджет</a><a href="#about">Обо мне</a></nav><button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">☰</button><a class="cta" href="#contact">Обсудить проект</a></div>
+<div id="listing"><section class="hero"><div>
+
+<h2>Дизайн и разработка <i>сайтов</i></h2>
+<p>Создаю сайты, интернет-магазины и приложения для Telegram. Сам веду проект от первого эскиза до запуска.</p>
+<div class="row"><a class="cta" href="#contact">Обсудить проект</a><a href="#works">Смотреть работы</a></div>
+</div><div class="robot"><img alt="Робот SilenceDesign с ноутбуком показывает макет сайта" src="robot.webp"></div></section>
+<section class="section" id="works">
+<h2 class="heading">Работы</h2>
+<p class="lead">Три интерактивных концепта. Откройте кейс и попробуйте интерфейс в действии.</p>
+<div class="grid"><article><a href="#case-echo" aria-label="Кейс Echo Records"><div class="stage vinyl"><div class="mock"><div class="artwork vinyl"><div class="brand">ECHO</div><div class="disc"></div><div class="word">Orbit</div><div class="sub">Винил · 2 400 ₽</div></div></div></div></a>
+<div class="line caption"><h3><a href="#case-echo">Echo Records</a></h3><div class="switch" role="group" aria-label="Вид Echo Records"><button aria-pressed="true">ПК</button><button aria-pressed="false">Телефон</button></div></div><p>Магазин винила. Выберите альбом и добавьте пластинки в корзину.</p><a class="open" href="#case-echo">Смотреть кейс</a></article><article><a href="#case-bereg" aria-label="Кейс Берег"><div class="stage tide"><div class="mock"><div class="artwork tide"><div class="brand">△  У ОЗЕРА</div><div class="word">Берег</div><div class="sub">Выбрать дом</div></div></div></div></a>
+<div class="line caption"><h3><a href="#case-bereg">Берег</a></h3><div class="switch" role="group" aria-label="Вид Берег"><button aria-pressed="true">ПК</button><button aria-pressed="false">Телефон</button></div></div><p>Сайт загородных домов. Сравните два варианта и рассчитайте стоимость отдыха.</p><a class="open" href="#case-bereg">Смотреть кейс</a></article><article><a href="#case-tempo" aria-label="Кейс Tempo"><div class="stage focus"><div class="mock"><div class="artwork focus"><div class="brand">tempo ✳</div><div class="ring"></div><div class="word">Focus</div><div class="sub">Рабочий интервал</div></div></div></div></a>
+<div class="line caption"><h3><a href="#case-tempo">Tempo</a></h3><div class="switch" role="group" aria-label="Вид Tempo"><button aria-pressed="true">ПК</button><button aria-pressed="false">Телефон</button></div></div><p>Концепт Telegram Mini App. Запустите таймер фокусировки или сделайте короткий перерыв.</p><a class="open" href="#case-tempo">Смотреть кейс</a></article></div>
+</section>
+<section id="services" class="section">
+<div class="cap"><h2>Услуги</h2><span>От макета одной страницы до запуска сервиса</span></div>
+<div class="service"><span>01</span><h3>Сайты под ключ</h3><p>Визитки, лендинги и корпоративные сайты. Продумываю структуру, оформляю страницы, подключаю формы и публикую сайт.</p></div>
+<div class="service"><span>02</span><h3>Интернет-магазины</h3><p>Каталог с фильтрами, карточки товаров и корзина. Подключаю оплату и доставку, настраиваю оформление заказа.</p></div>
+<div class="service"><span>03</span><h3>Веб-сервисы и личные кабинеты</h3><p>Онлайн-запись, расписания и учёт заказов. Проектирую отдельные сценарии для клиентов и сотрудников.</p></div>
+<div class="service"><span>04</span><h3>Telegram-боты и Mini Apps</h3><p>Боты для консультаций и приёма заявок. Мини-приложения с каталогом, записью или личным кабинетом прямо в Telegram.</p></div>
+<div class="service"><span>05</span><h3>UI/UX-дизайн</h3><p>Проверяю путь от первого экрана до заявки. Готовлю прототипы, макеты для разных устройств и компоненты интерфейса.</p></div>
+<div class="service"><span>06</span><h3>Поддержка и доработка</h3><p>Исправляю ошибки, ускоряю загрузку, обновляю дизайн. Добавляю калькуляторы, формы и интеграции в работающий сайт.</p></div>
+</section>
+<section id="budget" class="section">
+<div class="cap"><h2>Бюджет проекта</h2><a href="#formats" id="compare">Сравнить форматы</a></div>
+<div class="budgetGrid">
+<div><h3><label for="price">Какой бюджет вы планируете?</label></h3>
+<p class="muted">Передвиньте ползунок, чтобы подобрать формат проекта.</p>
+<output for="price" id="amount">45 000 ₽</output>
+<input id="price" type="range" min="20000" max="505000" step="5000" value="45000">
+<div class="line muted"><span>20 000 ₽</span><span>Более 500 000 ₽</span></div></div>
+<div><h3>Варианты проектов</h3><div id="variants" aria-live="polite"></div>
+<p class="muted">Суммы ориентировочные, за один проект. Точную стоимость рассчитаю после обсуждения задачи. Не является публичной офертой.</p>
+<button id="quote">Обсудить этот бюджет</button></div></div>
+<details id="formats"><summary>Сравнение форматов</summary><div class="columns">
+<div><h3>Одна страница</h3><p>Для запуска одной услуги. Описание, примеры, ответы на вопросы и связь с вами.</p><b>Ориентир от 20 000 ₽</b></div>
+<div><h3>Сайт компании</h3><p>Для нескольких направлений. Уникальные страницы, каталог, навигация и управление содержимым.</p><b>Ориентир от 75 000 ₽</b></div>
+<div><h3>Веб-платформа</h3><p>Для работы команды и клиентов. Разные права доступа, автоматизация процессов и обмен данными с другими сервисами.</p><b>Ориентир от 500 000 ₽</b></div>
+</div></details></section>
+<section class="section" id="process"><h2 class="heading">Как я работаю</h2>
+<ol><li><span>01 / 04</span><h3>Знакомство</h3><p>Обсуждаем, кто будет пользоваться сайтом и что на нём важно. Согласуем объём работы, стоимость и сроки.</p></li>
+<li><span>02 / 04</span><h3>Макет</h3><p>Собираю структуру страниц, показываю первый экран. После ваших замечаний оформляю остальные разделы.</p></li>
+<li><span>03 / 04</span><h3>Разработка</h3><p>Переношу макет в код, добавляю анимации и подключаю нужные сервисы. По ходу показываю результат.</p></li>
+<li><span>04 / 04</span><h3>Запуск</h3><p>Проверяю страницы, ссылки и формы на разных экранах. Размещаю сайт на вашем домене и передаю доступы.</p></li></ol></section>
+<section class="section bio" id="about"><div><b>Обо мне</b><h2 class="heading">Я Семён, дизайнер и веб-разработчик</h2><p>SilenceDesign — моя частная практика. Я совмещаю дизайн и разработку, поэтому могу проверить идею в работающем прототипе ещё до того, как будут готовы все страницы.</p><p>Начинаю с главного действия посетителя. Для магазина это покупка, для мастера — запись на удобное время. Вокруг этого выстраиваю структуру, тексты и интерфейс.</p><p>Вы общаетесь со мной напрямую на каждом этапе. Работаю как самозанятый, выдаю чек.</p></div><div class="sig" aria-hidden="true"><svg class="symbol" viewBox="0 0 82 56" fill="none" aria-hidden="true"><path d="M43 7H22C7 7 3 27 19 27H30C45 27 40 49 25 49H4" stroke="currentColor" stroke-width="11"/><path d="M49 7H57C85 7 81 49 51 49H39L49 7Z" stroke="#4168ff" stroke-width="11"/></svg></div></section>
+</div>
+<section class="casePage" id="case-echo" hidden><a href="#works">Все работы</a>
+<h2 class="heading">Echo Records</h2><p class="lead">Магазин винила · Концепт</p>
+<div class="caseInfo"><div><h3>Задача</h3><p>Помочь покупателю выбрать пластинку и сразу увидеть, сколько будет стоить весь заказ.</p></div><div><h3>Что реализовано</h3><ul><li>Обложка меняет цвет при выборе релиза</li><li>Количество экземпляров можно изменить до добавления</li><li>Корзина складывает стоимость разных альбомов</li></ul></div></div>
+<div class="live"><div class="display"></div><div class="panel"><div class="inputs"></div><output aria-live="polite"></output></div></div><p class="note">Интерактивный концепт. Данные не отправляются, заказы не оформляются.</p><div class="gallery"><div class="stage vinyl"><div class="mock"><div class="artwork vinyl"><div class="brand">ECHO</div><div class="disc"></div><div class="word">Orbit</div><div class="sub">Винил · 2 400 ₽</div></div></div></div><div class="stage phone vinyl"><div class="mock"><div class="artwork vinyl"><div class="brand">ECHO</div><div class="disc"></div><div class="word">Orbit</div><div class="sub">Винил · 2 400 ₽</div></div></div></div></div><div class="line"><a href="#works">Все работы</a><a href="#case-bereg">Следующий кейс · Берег</a></div></section><section class="casePage" id="case-bereg" hidden><a href="#works">Все работы</a>
+<h2 class="heading">Берег</h2><p class="lead">Сайт загородных домов · Концепт</p>
+<div class="caseInfo"><div><h3>Задача</h3><p>Дать гостю возможность сравнить два дома и рассчитать поездку без звонка администратору.</p></div><div><h3>Что реализовано</h3><ul><li>Два варианта проживания с разными тарифами</li><li>Выбор продолжительности отдыха от одной до четырнадцати ночей</li><li>Пересчёт итоговой суммы при каждом изменении</li></ul></div></div>
+<div class="live"><div class="display"></div><div class="panel"><div class="inputs"></div><output aria-live="polite"></output></div></div><p class="note">Интерактивный концепт. Данные не отправляются, заказы не оформляются.</p><div class="gallery"><div class="stage tide"><div class="mock"><div class="artwork tide"><div class="brand">△  У ОЗЕРА</div><div class="word">Берег</div><div class="sub">Выбрать дом</div></div></div></div><div class="stage phone tide"><div class="mock"><div class="artwork tide"><div class="brand">△  У ОЗЕРА</div><div class="word">Берег</div><div class="sub">Выбрать дом</div></div></div></div></div><div class="line"><a href="#works">Все работы</a><a href="#case-tempo">Следующий кейс · Tempo</a></div></section><section class="casePage" id="case-tempo" hidden><a href="#works">Все работы</a>
+<h2 class="heading">Tempo</h2><p class="lead">Прототип Telegram Mini App · Концепт</p>
+<div class="caseInfo"><div><h3>Задача</h3><p>Помочь сосредоточиться на одной задаче и чередовать работу с короткими перерывами.</p></div><div><h3>Что реализовано</h3><ul><li>Сессия на 25 минут с крупным отсчётом</li><li>Пауза и продолжение с оставшегося времени</li><li>Пятиминутный перерыв и возврат к началу сессии</li></ul></div></div>
+<div class="live"><div class="display"></div><div class="panel"><div class="inputs"></div><output aria-live="polite"></output></div></div><p class="note">Интерактивный концепт. Данные не отправляются, заказы не оформляются.</p><div class="gallery"><div class="stage focus"><div class="mock"><div class="artwork focus"><div class="brand">tempo ✳</div><div class="ring"></div><div class="word">Focus</div><div class="sub">Рабочий интервал</div></div></div></div><div class="stage phone focus"><div class="mock"><div class="artwork focus"><div class="brand">tempo ✳</div><div class="ring"></div><div class="word">Focus</div><div class="sub">Рабочий интервал</div></div></div></div></div><div class="line"><a href="#works">Все работы</a><a href="#case-echo">Следующий кейс · Echo Records</a></div></section><section id="contact" class="invite">
+<div><h2>Что будем<br>создавать?</h2><p>Опишите идею в нескольких словах. Предложу подходящий формат, оценю сроки и стоимость.</p></div>
+<div class="action"><button id="discuss">Обсудить проект</button><div class="links"><a href="https://t.me/frey001" rel="noopener noreferrer" target="_blank">@frey001</a><a href="mailto:uniconshop77@gmail.com">uniconshop77@gmail.com</a></div></div>
+</section>
+<div class="bottom"><a href="#home" class="logo"><svg class="symbol" viewBox="0 0 82 56" fill="none" aria-hidden="true"><path d="M43 7H22C7 7 3 27 19 27H30C45 27 40 49 25 49H4" stroke="currentColor" stroke-width="11"/><path d="M49 7H57C85 7 81 49 51 49H39L49 7Z" stroke="#4168ff" stroke-width="11"/></svg><span class="wordmark">SilenceDesign</span></a><a class="up" href="#home">Наверх</a></div>
+<div class="legal"><span>© SilenceDesign · Голубецкий Семён Романович · Самозанятый (НПД)</span><a href="#policy">Политика обработки данных</a><a href="#consent">Согласие на обработку данных</a></div>
+<dialog id="request" aria-label="Обсудить проект"><div class="line"><h3>Ваш проект</h3><button data-dismiss aria-label="Закрыть">✕</button></div>
+<form><label>Что вам нужно?<select id="type"><option>Сайт-визитка</option><option>Лендинг</option><option>Корпоративный сайт</option><option>Интернет-магазин</option><option>Веб-сервис</option><option>Telegram-боты и Mini Apps</option><option>UI/UX-дизайн</option><option>Поддержка и доработка</option><option>Пока не определился</option></select></label>
+<label><input id="withBudget" type="checkbox"> Указать бюджет <b id="chosen"></b></label><label>О проекте<textarea maxlength="650" id="brief" rows="5" placeholder="Например, хочу сайт для кофейни с меню и предзаказом. Есть логотип и фотографии."></textarea></label>
+<div class="row"><a id="tg" class="cta" target="_blank" rel="noopener" href="https://t.me/frey001">В Telegram</a><a id="mail" class="pill" href="mailto:uniconshop77@gmail.com">На почту</a></div>
+<div class="note">При переходе текст передаётся выбранному сервису для создания черновика. Отправьте его самостоятельно. Не указывайте конфиденциальную информацию.</div></form>
+</dialog>
+<dialog id="policy"><div class="line"><h3>Политика обработки данных</h3><button data-dismiss aria-label="Закрыть">✕</button></div>
+<p>Оператор — Голубецкий Семён Романович, самозанятый. Вопросы о данных можно направить на uniconshop77@gmail.com.</p>
+<h4>На сайте</h4><p>Введённый текст обрабатывается в вашем браузере. Страница не использует аналитику, рекламные файлы cookie или базу заявок. При открытии черновика текст и выбранный бюджет передаются выбранному приложению. Не указывайте пароли, банковские реквизиты или данные других людей. Сервисы связи обрабатывают информацию по собственным правилам.</p>
+<h4>При обращении</h4><p>Я получаю имя или псевдоним, адрес почты или идентификатор Telegram и отправленное сообщение. Использую их для ответа, оценки проекта и согласования договора по вашей инициативе. Основание — п. 5 ч. 1 ст. 6 закона № 152-ФЗ для заключения и исполнения договора, для иных консультаций — отдельное согласие. Рассылок нет.</p>
+<p>Данные собираю, храню, уточняю и удаляю в переписке. Доступ ограничиваю средствами защиты учётных записей. Не публикую обращения. Если договор не заключён, удаляю переписку в течение 30 дней после завершения консультации. Для договорных и налоговых документов действуют сроки, предусмотренные законом.</p>
+<h4>Ваши права</h4><p>Можно запросить сведения, исправление, блокирование или удаление данных, отозвать согласие по адресу выше, обратиться в Роскомнадзор или суд. После отзыва прекращаю обработку и удаляю данные в течение 30 дней, если нет иных законных оснований.</p></dialog>
+<dialog id="consent"><div class="line"><h3>Согласие на обработку данных</h3><button data-dismiss aria-label="Закрыть">✕</button></div>
+<p>Для консультации, не связанной с заключением договора, можно направить отдельным сообщением следующий текст. Просмотр страницы не означает согласия.</p>
+<p>Я добровольно даю Голубецкому Семёну Романовичу (uniconshop77@gmail.com) согласие на обработку моего имени или псевдонима, контакта в Telegram или адреса почты и содержания обращения для ответа на мой вопрос.</p>
+<p>Разрешаю сбор, запись, хранение, уточнение, использование и удаление этих данных с применением средств автоматизации и без них. Согласие не распространяется на рекламу и публикацию данных. Оно действует до завершения консультации или отзыва. Отозвать его можно письмом на uniconshop77@gmail.com.</p></dialog>
+
+</div>
+<script>
+const $=s=>document.querySelector(s), main=$('main'), btn=$('button'), title=$('h1'),folder=$('.folder'),front=$('.front')
+const svg=body=>'<svg viewBox="0 0 240 105">'+body+'</svg>'
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const data=[
+['studio.txt','#fff','#17181c','Создаю сайты<small>от идеи до запуска</small>'],
+['motion.mov','#192035','#fff',svg(repeat(24,i=>'<ellipse cx="120" cy="52" rx="76" ry="24" fill="none" stroke="#91baff" transform="rotate('+(i*5-60)+' 120 52)"/>'))+'<b>Анимация</b>'],
+['interface.fig','#315aff','#fff',svg('<g fill="none" stroke="#ffffff55">'+repeat(12,i=>'<path d="M'+i*22+' 0v105 M0 '+i*22+'h240"/>')+'</g>')+'<b>UI / UX</b>'],
+['brand.ai','#e4deff','#6037d6',svg(repeat(12,i=>'<ellipse cx="120" cy="52" rx="112" ry="14" transform="rotate('+i*15+' 120 52)" fill="#b9a2ff"/>'))+'<b>Айдентика</b>'],
+['index.html','#191b20','#a8f4cd','&lt;Разработка /&gt;<small>Код и вёрстка</small>'],
+['mobile.png','#ffdbb6','#983f17','Адаптивность<small>На телефоне и ПК</small>']]
+function make(c,html){let el=document.createElement('div');el.className=c;el.innerHTML=html;main.append(el);return el}
+const cards=data.map(([name,bg,color,body])=>[make('window','<div class="bar">'+name+'</div><div class="art" style="background:'+bg+';color:'+color+'">'+body+'</div>'),make('pointer','<svg viewBox="0 0 32 36"><path d="M2 2L29 21L16 22L10 34Z" fill="'+(bg=='#fff'?'#161921':color=='#fff'?bg:color)+'" stroke="white" stroke-linejoin="round" stroke-width="2"/></svg>')])
+const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),mix=(a,b,k)=>a+(b-a)*k
+let start,frame,w,h,W,positions
+function layout(){
+ w=main.clientWidth;h=main.clientHeight
+ let narrow=w/h<1.17
+ W=narrow?Math.min(w*.434,h*.291):Math.min(w*.251,h*.345)
+ main.style.setProperty('--w',W+'px')
+ positions=narrow?[[-.247,-.293],[.242,-.254],[-.25,-.104],[.25,.104],[-.244,.253],[.244,.29]]:[[-.294,-.22],[.008,-.25],[.295,-.19],[-.302,.157],[-.01,.24],[.29,.19]]
+}
+function draw(t){
+ let reveal=smooth((t-5.45)/.85),close=smooth((t-4.9)/.38),fade=smooth((t-5.29)/.39)
+ let scale=(1-fade)*(1+.13*Math.sin(close*Math.PI))
+ folder.style.transform='translate(-50%,-50%) scale('+scale+')'
+ front.style.transform='translate(-50%,-50%) scale('+scale+') perspective(450px) rotateX('+(1-close)*-32+'deg)'
+ cards.forEach(([win,p],i)=>{
+ let [a,b]=positions[i],s=Math.sign(a),d=t-i*.124,arrive=1-(1-clamp(d/1.26))**3,pack=smooth((d-3.42)/.92),f=1-pack
+ let x=mix(s*(w*.55+W),a*w,arrive)*f+Math.sin(d*3+i)*W*.03*f
+ let y=mix(-b*h,b*h,arrive)*f+Math.sin(d*2+i)*W*.03*f+W*.28*Math.sin(arrive*Math.PI)*s-W*.48*Math.sin(pack*Math.PI)
+ let z=(1-.91*pack),r=s*(4+Math.sin(d*2)*2-19*(1-arrive)+19*pack)
+ win.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+z+')'
+ win.style.opacity=1-smooth((pack-.82)/.18)
+ let fly=smooth((d-4.17)/.84),rad=r*Math.PI/180
+ p.style.transform='translate('+(x+z*W*(.18*s*Math.cos(rad)+.22*Math.sin(rad))+fly*s*w*.66)+'px,'+(y+z*W*(.18*s*Math.sin(rad)-.22*Math.cos(rad))+fly*h*b*3)+'px) rotate('+(-12*s+fly*80)+'deg)'
+ p.style.opacity=1-fly
+ })
+ title.style.opacity=reveal;title.style.transform='translate(-50%,-50%) scale('+(.68+.32*reveal)+')';title.style.filter='blur('+(1-reveal)*10+'px)'
+ $('progress').value=clamp(t/6.3)
+ let label='Пропустить'
+ if(btn.textContent!=label)btn.textContent=label
+}
+const duration=3900, elapsed=now=>(now-start)*6.3/duration
+
+const site=$('.site')
+function finish(){
+ cancelAnimationFrame(frame)
+ document.body.classList.add('ready')
+ site.inert=false
+ main.inert=true;site.dispatchEvent(new Event("introend"))
+}
+function run(now){
+ let t=elapsed(now)
+ draw(t)
+ if(now-start<duration+620)frame=requestAnimationFrame(run)
+ else finish()
+}
+function replay(){
+ cancelAnimationFrame(frame)
+ window.scrollTo(0,0)
+ document.body.classList.remove('ready')
+ site.inert=true
+ main.inert=false
+ layout()
+ start=performance.now()
+ run(start)
+}
+btn.onclick=finish
+
+onresize=()=>{if(!main.inert){layout();draw(elapsed(performance.now()))}}
+replay()
+function draft(){
+ const text=encodeURIComponent('Здравствуйте, Семён! Интересует проект: '+$('#type').value+($('#withBudget').checked?' · Бюджет '+$('#chosen').textContent:'')+'.\n'+$('#brief').value.trim())
+ $('#tg').href='https://t.me/frey001?text='+text
+ $('#mail').href='mailto:uniconshop77@gmail.com?subject=SilenceDesign&body='+text
+}
+$('form').oninput=draft
+$('form').onchange=draft
+$('form').onsubmit=e=>e.preventDefault()
+draft()
+function demo(i,card){
+ const host=pages[i],controls=host.querySelector('.inputs'),result=host.querySelector('output')
+ let timer
+ const stage=card.querySelector('.stage').cloneNode(true)
+ stage.classList.remove('phone')
+ host.querySelector('.display').replaceChildren(stage)
+ result.textContent=''
+ if(i===0){
+ controls.innerHTML='<label>Пластинка<select><option>Echo — Orbit · 2 400 ₽</option><option>Echo — Amber · 2 900 ₽</option></select></label><div class="row" style="margin-top:14px"><button>−</button><span>1</span><button>+</button><button>В корзину</button></div>'
+ let n=1,cart=[0,0]
+ const album=controls.querySelector('select'),[less,more,add]=controls.querySelectorAll('button')
+ function update(){
+ const j=album.selectedIndex
+ stage.querySelector('.sub').textContent=j?'Винил · 2 900 ₽':'Винил · 2 400 ₽'
+ stage.querySelector('.word').textContent=j?'Amber':'Orbit'
+ stage.querySelector('.artwork').style.background=j?'#f7bc44':'#fa602f'
+ controls.querySelector('span').textContent=n
+ less.disabled=n===1
+ more.disabled=n===20
+ result.textContent='В корзине: '+(cart[0]+cart[1])+' шт. · '+(cart[0]*2400+cart[1]*2900).toLocaleString('ru-RU')+' ₽'
+ }
+ album.onchange=()=>{n=1;update()}
+ less.onclick=()=>{n--;update()}
+ more.onclick=()=>{n++;update()}
+ add.onclick=()=>{cart[album.selectedIndex]+=n;update()}
+ update()
+ }else if(i===1){
+ controls.innerHTML='<label>Дом<select><option>На берегу · 6 000 ₽ за ночь</option><option>У леса · 4 500 ₽ за ночь</option></select></label><label>Количество ночей<input type="range" min="1" max="14" value="2" style="width:100%;accent-color:#174e43"></label>'
+ const house=controls.querySelector('select'), nights=controls.querySelector('input')
+ controls.oninput=()=>{
+ result.textContent='Ночей: '+nights.value+' · Итого '+(nights.value*(house.selectedIndex?4500:6000)).toLocaleString('ru-RU')+' ₽'
+ stage.querySelector('.sub').textContent=house.selectedIndex?'У леса':'На берегу'
+ }
+ controls.oninput()
+ }else{
+ controls.innerHTML='<div class="row"><button>Старт</button><button>Сбросить</button><button>Перерыв 5 мин</button></div>'
+ const [toggle,reset,rest]=controls.querySelectorAll('button')
+ let left=1500,end=0
+ function paint(){
+ const time=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')
+ stage.querySelector('.ring').style.setProperty('--time','"'+time+'"')
+ toggle.textContent=end?'Пауза':'Старт'
+ result.textContent=left?end?'Таймер запущен':'Таймер остановлен':'Время вышло'
+ }
+ function stop(seconds){clearInterval(timer);end=0;left=seconds;paint()}
+ toggle.onclick=()=>{
+ if(end)return stop(left)
+ if(!left)left=1500
+ end=Date.now()+left*1000
+ paint()
+ timer=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left)stop(0);else paint()},200)
+ }
+ reset.onclick=()=>stop(1500)
+ rest.onclick=()=>stop(300)
+ paint()
+ }
+
+}
+document.querySelectorAll('article').forEach((card,i)=>{
+ const toggles=card.querySelectorAll('.switch button')
+ toggles.forEach((b,j)=>b.onclick=()=>{
+ card.querySelector('.stage').classList.toggle('phone',j===1)
+ toggles.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+ })
+
+})
+function menu(open){
+ $('#nav').classList.toggle('visible',open)
+ $('#menu').setAttribute('aria-expanded',String(open))
+}
+$('#menu').onclick=()=>menu($('#menu').getAttribute('aria-expanded')!=='true')
+$('#nav').onclick=()=>menu(false)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let scrollFrame=0
+function stopScroll(){cancelAnimationFrame(scrollFrame);site.style.minHeight=''}
+function goToBlock(target){
+ cancelAnimationFrame(scrollFrame)
+ const from=window.scrollY
+ const end=Math.max(0,Math.min(document.querySelector(".legal").getBoundingClientRect().bottom+from-window.innerHeight,from+target.getBoundingClientRect().top-98))
+ const ms=Math.min(940,420+Math.abs(end-from)*.19)
+ const begin=performance.now()
+ function step(now){
+  const u=clamp((now-begin)/ms)
+  window.scrollTo(0,mix(from,end,smooth(u)))
+  if(u<1)scrollFrame=requestAnimationFrame(step);else site.style.minHeight=''
+ }
+ step(begin)
+}
+const levels=[
+[20000,['Визитка специалиста','Портфолио, услуги и прямые контакты.'],['Прототип страницы','Структура и макет ключевого экрана.'],['Доработка сайта','Новый раздел или адаптация формы для телефона.']],
+[35000,['Лендинг с расчётом','Посетитель задаёт параметры и видит оценку.'],['Страница для записи','Услуги и подключение готового календаря.'],['Бот для заявок','Вопросы по шагам и передача заявки владельцу.']],
+[60000,['Промосайт','Анимации, галерея и заявка на участие.'],['Каталог услуг','Карточки с поиском и переходом в мессенджер.'],['UI/UX-прототип','Связанные экраны с проверкой сценария заказа.']],
+[75000,['Сайт компании','Разделы услуг, кейсы и редактор контента.'],['Витрина товаров','Категории, фильтры и заказ по запросу.'],['Telegram Mini App','Каталог с выбором услуги и отправкой заявки.']],
+[110000,['Интернет-магазин','Корзина, онлайн-оплата и выбор доставки.'],['Школа онлайн','Каталог курсов, расписание и регистрация.'],['Бот с интеграцией','Создание заявок в CRM и уведомления.']],
+[160000,['Кабинет клиента','Профиль, история обращений и статусы.'],['Сервис бронирования','Свободные даты, расчёт цены и предоплата.'],['Магазин в Telegram','Мини-приложение с корзиной и оплатой.']],
+[220000,['B2B-каталог','Персональные цены и заявки для партнёров.'],['Панель продаж','Воронка, сводные показатели и выгрузка отчётов.'],['Клуб по подписке','Доступ к материалам и управление продлением.']],
+[300000,['Магазин с профилями','Списки желаний, статусы и повторные покупки.'],['Расписание команды','Календари специалистов и сводка для администратора.'],['Служба поддержки','Обращения клиентов, назначение ответственных и чат.']],
+[380000,['Портал партнёров','Заказы, счета и обмен документами.'],['Сеть филиалов','Единая запись и отчёты по точкам.'],['Сервис обучения','Курсы, тесты и прогресс учеников.']],
+[450000,['Торговая площадка','Кабинеты продавцов и модерация каталога.'],['Сервис доставки','Распределение заказов и статусы курьеров.'],['Система лояльности','Бонусные счета и правила начисления баллов.']],
+[500000,['Веб-платформа','Разные роли и интеграция с учётными системами.'],['Многоканальные продажи','Общий каталог для сайта и Telegram, синхронизация остатков.'],['Индивидуальная CRM','Права доступа, автоматизация сделок и аналитика.']]
+]
+function budgetUpdate(){
+ const slider=$('#price'),v=Number(slider.value)
+ const amount=v>500000?'500 000+ ₽':v.toLocaleString('ru-RU')+' ₽'
+ $('#amount').textContent=amount
+ slider.setAttribute('aria-valuetext',amount)
+ slider.style.setProperty('--pos',(v-20000)/4850+'%')
+ const tier=levels.filter(l=>l[0]<=v).pop()
+ if($('#variants').dataset.level!==String(tier[0])){
+ $('#variants').dataset.level=tier[0]
+ $('#variants').innerHTML=tier.slice(1).map(([name,note])=>'<div><b>'+name+'</b><p>'+note+'</p></div>').join('')
+ }
+}
+$('#price').oninput=budgetUpdate
+budgetUpdate()
+function requestProject(include){
+ $('#withBudget').checked=include
+ $('#chosen').textContent=$('#amount').textContent
+ draft()
+ $('#request').showModal()
+}
+$('#quote').onclick=()=>requestProject(true)
+$('#discuss').onclick=()=>requestProject(false)
+document.querySelectorAll('[data-dismiss]').forEach(x=>x.onclick=()=>x.closest('dialog').close())
+const listing=$('#listing'), pages=Array.from(document.querySelectorAll('.casePage'))
+const rootTitle=document.title
+function route(hash,instant=false){
+ const page=pages.find(p=>'#'+p.id===hash)
+ const changing=listing.hidden!==!!page
+ stopScroll()
+ const prior=window.scrollY; if(!instant)site.style.minHeight=(prior+innerHeight)+'px'; listing.hidden=!!page
+ pages.forEach(p=>p.hidden=p!==page)
+ document.title=page?page.querySelector('h2').textContent+' · SilenceDesign':rootTitle
+ const dest=page?site:document.getElementById(hash.slice(1))||site
+ if(hash==='#formats')dest.open=true
+ if(instant)window.scrollTo(0,dest===site?0:Math.max(0,window.scrollY+dest.getBoundingClientRect().top-98))
+ else goToBlock(dest)
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+window.addEventListener('popstate',()=>route(location.hash,false))
+document.querySelectorAll('.site a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ menu(false)
+ const hash=link.hash
+ if(hash==='#policy'||hash==='#consent'){$(hash).showModal();return}
+ if(location.hash!==hash)history.pushState(null,'',hash)
+ route(hash)
+}))
+document.querySelectorAll('article').forEach((card,i)=>demo(i,card))
+if(location.hash)route(location.hash,true)
+if(typeof window.addEventListener==='function'){
+ for(const event of ['wheel','touchstart','keydown','pointerdown'])window.addEventListener(event,stopScroll,{passive:true})
+}
+const motionNodes=document.querySelectorAll('.hero>div>*,.robot,.section h2,.lead,.caption,article>a,article p,.cap>*,.service>*,.budgetGrid>div>*,.columns>div,#formats summary,ol li>*,.bio p,.sig,.invite h2,.invite p,.action,.bottom,.legal,.casePage>*,.caseInfo>div')
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(items=>{
+  for(const item of items){
+   if(item.isIntersecting)item.target.classList.add('seen')
+   else if(item.boundingClientRect.top>innerHeight || !item.target.getClientRects().length)item.target.classList.remove('seen')
+  }
+ },{rootMargin:'0px 0px -2% 0px'})
+ function activate(){
+  motionNodes.forEach(node=>{node.classList.add('appear');observer.observe(node)})
+ }
+ if(!site.inert)activate()
+ else site.addEventListener('introend',activate,{once:true})
+}
+</script></html>
