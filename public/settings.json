@@ -1,0 +1,58 @@
+{
+  "status": "open",
+  "prices": [
+    5000,
+    35000,
+    50000,
+    15000,
+    10000,
+    15000,
+    20000,
+    10000
+  ],
+  "works": [
+    {
+      "title": "Контур",
+      "url": "/kontur/",
+      "description": "Архитектурное бюро. Галерея домов, карточки проектов и услуги бюро.",
+      "color": "#e6e2d9",
+      "visible": true
+    },
+    {
+      "title": "VØLT",
+      "url": "/volt/",
+      "description": "Портфолио диджея и продюсера. Плеер, биография и контакты для букинга.",
+      "color": "#222337",
+      "visible": true
+    },
+    {
+      "title": "Luna",
+      "url": "/luna/",
+      "description": "Итальянское бистро. Меню по категориям и подбор столика.",
+      "color": "#e9d8c6",
+      "visible": true
+    },
+    {
+      "title": "Форма",
+      "url": "/forma/",
+      "description": "Барбершоп. Выбор мастера, услуги и времени визита.",
+      "color": "#babbbd",
+      "visible": true
+    },
+    {
+      "title": "Sova",
+      "url": "/sova/",
+      "description": "Магазин одежды. Размеры, выбор оттенка и корзина.",
+      "color": "#e2e8de",
+      "visible": true
+    },
+    {
+      "title": "Gloss",
+      "url": "/gloss/",
+      "description": "Детейлинг. Расчёт стоимости ухода за автомобилем.",
+      "color": "#33372d",
+      "visible": true
+    }
+  ],
+  "max": 250000
+}

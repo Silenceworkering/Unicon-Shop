@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>GLOSS · Студия детейлинга</title><style>@view-transition{navigation:auto}@media(prefers-reduced-motion:no-preference){::view-transition-new(root){animation:showWork .52s ease-out}@keyframes showWork{from{opacity:0;clip-path:circle(3% at 50% 50%)}to{opacity:1;clip-path:circle(85% at 50% 50%)}}}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:18px Arial}a{color:inherit;text-decoration:none}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{position:absolute;top:0;width:100%;padding:28px 5%;z-index:2}header b{font-size:30px;letter-spacing:-.06em}nav{gap:26px;font-size:15px}.hero{position:relative;display:grid;align-items:center;min-height:96svh;padding:110px 6% 65px;isolation:isolate;overflow:hidden}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#090909eb,transparent 90%);z-index:-1}h1{font-size:clamp(62px,8vw,146px);line-height:.96;letter-spacing:-.075em;max-width:8em;margin:.22em 0}h2{font-size:clamp(34px,4vw,70px);letter-spacing:-.05em;margin:0 0 30px}.hero p{margin:0 0 38px}.hero small{letter-spacing:.15em;text-transform:uppercase}.btn,button,select{display:inline-block;font:inherit;color:var(--bg);background:var(--ac);padding:16px 27px;border:1px solid transparent;border-radius:32px;cursor:pointer}select{font-size:16px;border-radius:9px;padding:13px;width:100%;background:var(--bg);color:var(--fg);border-color:currentColor}button:hover,.btn:hover{opacity:.82}.inside{max-width:1200px;margin:auto;padding:7% 5%}.line{padding:24px 0;border-bottom:1px solid #9996;font-size:clamp(18px,2vw,28px)}.tabs{display:flex;gap:10px;flex-wrap:wrap}.tabs button{padding:10px 17px;font-size:16px}.tabs button:not(.active){border-color:currentColor;background:none;color:inherit}#order{border-top:1px solid #8886}label{display:grid;gap:9px;font-size:16px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-bottom:20px}output{display:block;line-height:1.55;margin-top:24px}footer{border-top:1px solid #8885;padding:30px 5%;font-size:14px;flex-wrap:wrap}
+.v0{--bg:#551e22;--fg:#fff3dd;--ac:#ffedc8;font-family:Georgia}.v0 h1{font-weight:400;font-style:italic;letter-spacing:-.06em}.v0 .hero img{width:50%;height:76%;left:46%;top:15%;border-radius:50% 50% 4px 4px}.v0 .hero:after,.v2 .hero:after{display:none}.v0 .hero h1{max-width:5.7em}
+.v1{--bg:#151515;--fg:white;--ac:#ff6538}.v1 h1,.v3 h1{text-transform:uppercase;font-size:8.3vw;max-width:7em}.v1 .hero img{object-position:70% 40%}.v1 .btn,.v1 button,.v3 .btn,.v3 button{border-radius:2px;font-weight:bold}.v1 header b{color:var(--ac)}
+.v2{--bg:#f4f3ef;--fg:#191e19;--ac:#26382d}.v2 .hero img{left:50%;width:50%;object-position:center 25%}.v2 nav{color:white;background:#202520bb;border-radius:30px;padding:12px 22px}.v2 h1{font:400 8vw/.95 Georgia;max-width:5em;letter-spacing:-.07em}.v2 header b{letter-spacing:.35em}.v3{--bg:#090c09;--fg:#fafafa;--ac:#cbfa30}.v3 h1{font-style:italic;color:var(--ac)}.v3 .hero{align-items:end}.v3 .hero:after{background:linear-gradient(40deg,#060606 6%,transparent 80%)}.v3 .hero img{object-position:center}
+@media(max-width:700px){header b{font-size:20px}nav{font-size:13px;gap:12px}.v2 nav{padding:9px 12px}.hero{min-height:93svh;align-items:end;padding:300px 6% 42px}.hero:after,.v3 .hero:after{background:linear-gradient(0deg,#080808 0%,transparent 92%)}.hero h1,.v1 h1,.v2 h1,.v3 h1{font-size:13vw;max-width:8em}.v0 .hero img,.v2 .hero img{width:100%;height:48%;left:0;top:0;border-radius:0}.v0 .hero:after,.v2 .hero:after{display:block;background:linear-gradient(0deg,var(--bg) 52%,transparent 65%),linear-gradient(180deg,var(--bg),transparent 16%)}.v2 .hero img{object-position:50% 20%}.inside{padding:50px 6%}.hero small{font-size:12px}.hero p{font-size:16px;margin-bottom:22px}}[hidden]{display:none!important}</style><body class="v3"><header><b>GLOSS</b><nav><a href="#catalog">Услуги</a><a href="#order">Рассчитать цену</a></nav></header><div class="hero"><img src="../p3.webp" alt="Студия детейлинга"><div><small>Студия детейлинга</small><h1>Свет на гранях</h1><p>Кузов · Салон · Защита</p><a class="btn" href="#order">Рассчитать цену</a></div></div><section class="inside" id="catalog"><h2>Услуги</h2><div class="tabs"></div><div id="list"></div></section><section class="inside" id="order"><h2>Рассчитать цену</h2><div class="fields"></div><button id="go">Рассчитать</button> <button id="clear" hidden>Очистить</button><output aria-live="polite"></output><p><small>Дизайн-концепт. Заказы и записи не оформляются.</small></p></section><footer><a href="/#works">SilenceDesign · Все работы</a><a href="#">Наверх</a></footer><script>const id=3,menu="Кузов|Детальная мойка|3000|Полировка|18000|Керамика|24000;Салон|Химчистка|12000|Обработка кожи|4000|Озонация|2000";const q=s=>document.querySelector(s)
+const money=n=>Number(n).toLocaleString('ru-RU')+' ₽'
+const sets=menu.split(';').map(x=>x.split('|'))
+for(const group of sets){
+ const b=document.createElement('button');b.textContent=group[0];b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(t=>t.classList.toggle('active',t===b))
+ q('#list').innerHTML=[1,3,5].map(i=>'<div class="line"><span>'+group[i]+'</span><b>'+(id===2?group[i+1]:money(group[i+1]))+'</b></div>').join('')
+ };q('.tabs').append(b)
+}
+q('.tabs button').click()
+const options=[
+[['Гостей','2 гостя','3 гостя','4 гостя','5 гостей','6 гостей'],['Время','18:00','19:30','21:00'],['Зал','У окна','На террасе']],
+[['Услуга','Стрижка','Фейд','Борода'],['Мастер','Михаил','Олег','Артём'],['Время','11:00','14:30','18:00']],
+[['Размер','S','M','L'],['Оттенок','Шалфей','Графит','Песочный']],
+[['Автомобиль','Седан','Кроссовер','Внедорожник'],['Услуга','Мойка','Полировка','Керамика','Химчистка'],['Дополнительно','Без дополнений','Обработка кожи','Озонация']]
+][id]
+q('.fields').innerHTML=options.map(([label,...values])=>'<label>'+label+'<select>'+values.map(v=>'<option>'+v+'</option>').join('')+'</select></label>').join('')
+let bag=[]
+function calc(add=false){
+ const inputs=[...document.querySelectorAll('select')], [a,b,c]=inputs.map(i=>i.selectedIndex),v=inputs.map(i=>i.value)
+ const out=q('output')
+ if(id===0)out.textContent=v.join(' · ')+' · '+(a>2?'Большой стол':'Малый стол')
+ if(id===1)out.textContent=v.join(' · ')+' · '+money([1600,1800,1100][a])
+ if(id===2){
+ if(add)bag.push(v.join(' / '))
+ out.textContent=bag.length?'В корзине: '+bag.join(', ')+' · '+money(bag.length*8900):'Корзина пуста'
+ q('#clear').hidden=!bag.length
+ }
+ if(id===3)out.textContent='Предварительная стоимость · '+money([3000,18000,24000,12000][b]*(1+a*.15)+[0,4000,2000][c])
+}
+q('.fields').onchange=()=>calc()
+q('#go').onclick=()=>calc(true)
+q('#clear').onclick=()=>{bag=[];calc()}
+if(id===2||id===3)calc()
+</script></body></html>
